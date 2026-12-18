@@ -162,6 +162,24 @@ export default function WorkspaceBody() {
     }
   }, [userDetail?.id, userDetail?.isPreview]);
 
+  // Refresh overview findings whenever returning to Overview or Reports tab
+  useEffect(() => {
+    if (
+      !userDetail?.isPreview &&
+      (activeTab === "overview" || activeTab === "reports") &&
+      userRepoList[0]?.repoId
+    ) {
+      axios
+        .get(`/api/security-checks?repoId=${userRepoList[0].repoId}`)
+        .then((res) => {
+          if (Array.isArray(res.data)) {
+            setLiveChecks(res.data);
+          }
+        })
+        .catch(() => {});
+    }
+  }, [activeTab, userDetail?.isPreview, userRepoList]);
+
   // Smooth replay scrubber animation when user clicks play
   useEffect(() => {
     if (!isPlaying) return;
