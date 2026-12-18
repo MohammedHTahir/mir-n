@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="mirnFavA" x1="8" y1="54" x2="54" y2="10" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="50%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#A78BFA"/>
+    </linearGradient>
+    <linearGradient id="mirnFavB" x1="56" y1="54" x2="10" y2="12" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6D28D9"/>
+      <stop offset="55%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#C4B5FD"/>
+    </linearGradient>
+  </defs>
+  <path
+    d="M14.5 51.5C8.2 46.8 6.8 37.2 11.4 28.8C16.2 20.1 24.4 11.4 30.2 8.1C31.3 7.5 32.7 7.5 33.8 8.1C35.8 9.2 37.1 11.6 35.6 14.3C31.9 20.8 25.4 27.6 21.8 34.4C19.3 39.2 20.1 44.6 24.2 46.5C27.5 48.0 31.4 46.4 34.5 42.9C32.2 49.4 26.8 54.4 20.6 54.2C18.3 54.1 16.2 52.8 14.5 51.5Z"
+    fill="url(#mirnFavA)"
+  />
+  <path
+    d="M49.5 51.5C55.8 46.8 57.2 37.2 52.6 28.8C47.8 20.1 39.6 11.4 33.8 8.1C32.7 7.5 31.3 7.5 30.2 8.1C28.2 9.2 26.9 11.6 28.4 14.3C32.1 20.8 38.6 27.6 42.2 34.4C44.7 39.2 43.9 44.6 39.8 46.5C36.5 48.0 32.6 46.4 29.5 42.9C31.8 49.4 37.2 54.4 43.4 54.2C45.7 54.1 47.8 52.8 49.5 51.5Z"
+    fill="url(#mirnFavB)"
+    fill-opacity="0.9"
+  />
+  <path d="M32 29.8L34.1 35.2L32 40.6L29.9 35.2L32 29.8Z" fill="#6D4AFF"/>
+</svg>
