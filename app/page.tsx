@@ -234,20 +234,20 @@ export default function MirNLandingPage() {
               {/* Main Preview Interior */}
               <div className="flex-1 p-5 sm:p-7">
                 {/* Action Row */}
-                <div className="flex flex-col items-stretch gap-2.5 sm:flex-row sm:items-center">
-                  <div className="mirn-fade-pill flex flex-1 items-center justify-between rounded-2xl px-3.5 py-2.5">
-                    <div className="flex items-center gap-2.5">
-                      <img src="/github.png" alt="GitHub" className="h-5 w-5" />
-                      <span className="text-xs font-semibold text-[#15172b]">
+                <div className="flex flex-col items-stretch gap-2.5 lg:flex-row lg:items-center">
+                  <div className="mirn-fade-pill flex flex-1 items-center justify-between gap-2 rounded-2xl px-3.5 py-2.5">
+                    <div className="flex min-w-0 items-center gap-2.5">
+                      <img src="/github.png" alt="GitHub" className="h-5 w-5 shrink-0" />
+                      <span className="truncate text-xs font-semibold text-[#15172b]">
                         Connect GitHub
                       </span>
                     </div>
-                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-100/80 text-emerald-600">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-100/80 text-emerald-600">
                       <Check className="h-3.5 w-3.5 stroke-[2.5]" />
                     </span>
                   </div>
 
-                  <Plus className="hidden h-3.5 w-3.5 shrink-0 text-[#9c9eb6] sm:block" />
+                  <Plus className="hidden h-3.5 w-3.5 shrink-0 text-[#9c9eb6] lg:block" />
 
                   <div className="mirn-fade-pill flex flex-[1.2] items-center gap-2.5 rounded-2xl px-3.5 py-2">
                     <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#f4f2fc] text-[#4c4f69]">
