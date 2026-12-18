@@ -27,9 +27,19 @@ export async function getAuthenticatedUser(): Promise<User | null> {
       email,
       name: clerkUser.fullName || clerkUser.username || "MIR-N Operator",
     })
+    .onConflictDoNothing({ target: users.email })
     .returning();
 
-  return created ?? null;
+  if (created) {
+    return created;
+  }
+
+  const [retried] = await db
+    .select()
+    .from(users)
+    .where(eq(users.email, email));
+
+  return retried ?? null;
 }
 
 export function generateVerificationToken(): string {
