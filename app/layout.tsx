@@ -31,21 +31,23 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const content = (
+  const clerkEnabled = isClerkConfigured();
+
+  return (
     <html
       lang="en"
       suppressHydrationWarning
       className={`${plusJakarta.variable} ${jetbrainsMono.variable}`}
     >
       <body style={{ margin: 0, padding: 0 }}>
-        <Provider>{children}</Provider>
+        {clerkEnabled ? (
+          <ClerkProvider>
+            <Provider>{children}</Provider>
+          </ClerkProvider>
+        ) : (
+          <Provider>{children}</Provider>
+        )}
       </body>
     </html>
   );
-
-  if (!isClerkConfigured()) {
-    return content;
-  }
-
-  return <ClerkProvider>{content}</ClerkProvider>;
 }
