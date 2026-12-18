@@ -31,8 +31,10 @@ export type Repo = {
 
 function RepoDialog({
   setRefreshPage,
+  compact = false,
 }: {
   setRefreshPage: (refresh: boolean) => void;
+  compact?: boolean;
 }) {
   const [repoList, setRepoList] = useState<Repo[]>([]);
   const [selectedRepo, setSelectedRepo] = useState<Repo | null>(null);
@@ -105,9 +107,20 @@ function RepoDialog({
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
-        <Button className="gap-1.5">
-          <Plus className="h-4 w-4" /> Add Repository
-        </Button>
+        {compact ? (
+          <Button
+            size="icon"
+            variant="outline"
+            title="Add another repository"
+            className="h-8 w-8 shrink-0 rounded-xl border-[#e4def7] bg-[#f4f1fc] text-[#5b35d5] hover:bg-[#e9e2ff]"
+          >
+            <Plus className="h-4 w-4" />
+          </Button>
+        ) : (
+          <Button className="gap-1.5">
+            <Plus className="h-4 w-4" /> Add Repository
+          </Button>
+        )}
       </DialogTrigger>
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>

@@ -125,6 +125,16 @@ if (sessionUser.role !== "admin") {
   },
 ];
 
+function formatProofPayload(raw: string): string {
+  const trimmed = (raw || "").trim();
+  if (!trimmed) return "{}";
+  try {
+    return JSON.stringify(JSON.parse(trimmed), null, 2);
+  } catch {
+    return trimmed;
+  }
+}
+
 export default function WorkspaceBody() {
   const { userDetail } = useContext(UserDetailContext);
   const router = useRouter();
@@ -254,17 +264,18 @@ export default function WorkspaceBody() {
           cwe: chk.cwe || "AppSec",
           url: `${primaryRepo?.targetDomain || "https://staging.yourapp.com"}${chk.targetRoute || "/"}`,
           duration: "0:14",
-          payload:
+          payload: formatProofPayload(
             firstEv?.snippet ||
-            JSON.stringify(
-              {
-                status: chk.status,
-                verdict: chk.findingSummary || chk.hypothesis,
-                httpStatus: firstEv?.httpStatus ?? 200,
-              },
-              null,
-              2
-            ),
+              JSON.stringify(
+                {
+                  status: chk.status,
+                  verdict: chk.findingSummary || chk.hypothesis,
+                  httpStatus: firstEv?.httpStatus ?? 200,
+                },
+                null,
+                2
+              )
+          ),
           patch: chk.remediationPatch || "// Run verification to synthesize a tailored code patch.",
           sessionUrl: chk.sessionUrl,
         };
@@ -304,15 +315,17 @@ export default function WorkspaceBody() {
   ];
 
   return (
-    <div className="flex min-h-screen w-full text-[#121324]">
+    <div className="flex min-h-screen w-full max-w-full overflow-x-hidden text-[#121324]">
       {/* Left Frosted Sidebar */}
-      <aside className="hidden w-60 shrink-0 flex-col justify-between border-r border-white/70 bg-white/60 px-4 py-6 backdrop-blur-xl md:flex">
+      <aside className="hidden w-56 shrink-0 flex-col justify-between border-r border-white/70 bg-white/60 px-4 py-6 backdrop-blur-xl md:flex lg:w-60">
         <div>
           <Link href="/" className="mb-1.5 flex items-center px-2">
             <img src="/logo.svg" alt="MIR-N" className="h-9 w-auto" />
           </Link>
-          <p className="mb-7 px-2 font-mono text-[10px] tracking-wide text-[#7c7f99]">
-            Map · Interrogate · Reproduce · Neutralize
+          <p className="mb-7 px-2 font-mono text-[10px] leading-relaxed text-[#7c7f99]">
+            Map · Interrogate
+            <br />
+            Reproduce · Neutralize
           </p>
 
           <nav className="space-y-1.5">
@@ -364,7 +377,7 @@ export default function WorkspaceBody() {
       </aside>
 
       {/* Main Content Area */}
-      <div className="flex flex-1 flex-col overflow-x-hidden">
+      <div className="flex min-w-0 flex-1 flex-col overflow-x-hidden">
         {/* Minimal Floating Top Utility Row */}
         <header className="flex items-center justify-between px-6 pt-5 md:justify-end md:px-10">
           <Link href="/" className="flex items-center md:hidden">
@@ -416,36 +429,41 @@ export default function WorkspaceBody() {
               </div>
 
               {/* 3-Item Fading Action Strip */}
-              <div className="mt-7 flex flex-col items-stretch gap-3 lg:flex-row lg:items-center">
+              <div className="mt-7 grid grid-cols-1 items-stretch gap-3 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto] lg:items-center">
                 {/* Pill 1: Connect GitHub */}
-                <div className="mirn-fade-pill flex flex-1 items-center justify-between gap-3 rounded-2xl px-4 py-3.5">
-                  <div className="flex items-center gap-3.5">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#f4f2fc]">
-                      <img src="/github.png" alt="GitHub" className="h-6 w-6" />
+                <div className="mirn-fade-pill flex min-w-0 items-center justify-between gap-2.5 overflow-hidden rounded-2xl px-3.5 py-3">
+                  <div className="flex min-w-0 flex-1 items-center gap-3">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#f4f2fc]">
+                      <img src="/github.png" alt="GitHub" className="h-5 w-5" />
                     </div>
-                    <div>
-                      <p className="text-sm font-semibold text-[#15172b]">
+                    <div className="min-w-0 flex-1">
+                      <p
+                        title={primaryRepo ? primaryRepo.fullName : "Connect GitHub"}
+                        className="truncate text-sm font-semibold text-[#15172b]"
+                      >
                         {primaryRepo ? primaryRepo.fullName : "Connect GitHub"}
                       </p>
                       {primaryRepo && (
-                        <p className="text-xs text-[#6f738f]">{primaryRepo.defaultBranch}</p>
+                        <p className="truncate text-xs text-[#6f738f]">
+                          {primaryRepo.defaultBranch}
+                        </p>
                       )}
                     </div>
                   </div>
                   {githubConnected || userDetail?.isPreview ? (
-                    <div className="flex items-center gap-2">
+                    <div className="flex shrink-0 items-center gap-1.5">
                       <span className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-100/80 text-emerald-600">
                         <Check className="h-4 w-4 stroke-[2.5]" />
                       </span>
                       {githubConnected && (
-                        <RepoDialog setRefreshPage={() => fetchUserRepos()} />
+                        <RepoDialog compact setRefreshPage={() => fetchUserRepos()} />
                       )}
                     </div>
                   ) : (
                     <button
                       type="button"
                       onClick={handleConnectGithub}
-                      className="rounded-xl bg-[#f1edff] px-3 py-1.5 text-xs font-semibold text-[#5b35d5] transition-colors hover:bg-[#e5ddff]"
+                      className="shrink-0 rounded-xl bg-[#f1edff] px-3 py-1.5 text-xs font-semibold text-[#5b35d5] transition-colors hover:bg-[#e5ddff]"
                     >
                       Connect
                     </button>
@@ -457,26 +475,26 @@ export default function WorkspaceBody() {
                 </div>
 
                 {/* Pill 2: Add Staging URL */}
-                <div className="mirn-fade-pill flex flex-[1.2] items-center justify-between gap-3 rounded-2xl px-4 py-3">
-                  <div className="flex flex-1 items-center gap-3.5">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#f4f2fc] text-[#4c4f69]">
+                <div className="mirn-fade-pill flex min-w-0 items-center justify-between gap-2.5 overflow-hidden rounded-2xl px-3.5 py-3">
+                  <div className="flex min-w-0 flex-1 items-center gap-3">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#f4f2fc] text-[#4c4f69]">
                       <Link2 className="h-4 w-4" />
                     </div>
-                    <div className="flex-1">
-                      <p className="text-sm font-semibold text-[#15172b]">
-                        Add Staging URL
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-sm font-semibold text-[#15172b]">
+                        Staging URL
                       </p>
                       <input
                         type="url"
                         value={stagingUrlInput}
                         onChange={(e) => setStagingUrlInput(e.target.value)}
-                        placeholder="e.g. https://staging.yourapp.com"
-                        className="w-full bg-transparent text-xs text-[#686b82] placeholder:text-[#989bb2] focus:outline-none"
+                        placeholder="https://staging.yourapp.com"
+                        className="w-full min-w-0 truncate bg-transparent text-xs text-[#686b82] placeholder:text-[#989bb2] focus:outline-none"
                       />
                     </div>
                   </div>
                   {primaryRepo && (
-                    <RepoSettings repo={primaryRepo} setReload={fetchUserRepos} />
+                    <RepoSettings compact repo={primaryRepo} setReload={fetchUserRepos} />
                   )}
                 </div>
 
@@ -484,7 +502,7 @@ export default function WorkspaceBody() {
                 <button
                   type="button"
                   onClick={() => setActiveTab("scans")}
-                  className="mirn-btn-primary inline-flex h-[62px] shrink-0 items-center justify-center gap-2.5 rounded-2xl px-7 text-sm font-semibold"
+                  className="mirn-btn-primary inline-flex h-[58px] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-2xl px-5 text-sm font-semibold"
                 >
                   <Play className="h-4 w-4 fill-white/25" />
                   Run Security Scan
@@ -553,7 +571,7 @@ export default function WorkspaceBody() {
               {/* 2-Column Split: Verified Findings + Exploit Proof */}
               <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-2">
                 {/* Left Card: Verified Findings */}
-                <section className="mirn-glass-card rounded-3xl p-6">
+                <section className="mirn-glass-card min-w-0 rounded-3xl p-6">
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3.5">
                       <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#efeaff] text-[#6d4aff]">
@@ -625,7 +643,7 @@ export default function WorkspaceBody() {
                 </section>
 
                 {/* Right Card: Exploit Proof (Real Test) */}
-                <section className="mirn-glass-card flex flex-col justify-between rounded-3xl p-6">
+                <section className="mirn-glass-card flex min-w-0 flex-col justify-between rounded-3xl p-6">
                   <div>
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-center gap-3.5">
@@ -683,9 +701,9 @@ export default function WorkspaceBody() {
                       </div>
 
                       {/* Response Payload or Patch */}
-                      <div className="relative min-h-[155px] p-4">
+                      <div className="relative max-h-[210px] min-h-[155px] overflow-y-auto p-4">
                         {proofView === "proof" ? (
-                          <pre className="overflow-x-auto font-mono text-xs leading-relaxed text-[#25273d]">
+                          <pre className="whitespace-pre-wrap break-words font-mono text-xs leading-relaxed text-[#25273d]">
                             {activeFinding?.payload}
                           </pre>
                         ) : (

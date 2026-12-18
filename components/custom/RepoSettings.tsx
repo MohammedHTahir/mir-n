@@ -29,9 +29,10 @@ import axios from "axios";
 type Props = {
   repo: UserRepo;
   setReload: () => void;
+  compact?: boolean;
 };
 
-function RepoSettings({ repo, setReload }: Props) {
+function RepoSettings({ repo, setReload, compact = false }: Props) {
   const [isOpen, setIsOpen] = useState(false);
   const [saving, setSaving] = useState(false);
   const [verifying, setVerifying] = useState(false);
@@ -149,9 +150,21 @@ function RepoSettings({ repo, setReload }: Props) {
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
-        <Button variant="outline" size="sm" className="gap-1.5">
-          <Settings2 className="h-4 w-4" /> Scope &amp; Verify
-        </Button>
+        {compact ? (
+          <Button
+            variant="outline"
+            size="sm"
+            title="Scope & Domain Verification"
+            className="h-8 shrink-0 gap-1 rounded-xl border-[#e4def7] bg-[#f4f1fc] px-2.5 text-xs font-semibold text-[#5b35d5] hover:bg-[#e9e2ff]"
+          >
+            <Settings2 className="h-3.5 w-3.5" />
+            <span>Scope</span>
+          </Button>
+        ) : (
+          <Button variant="outline" size="sm" className="gap-1.5">
+            <Settings2 className="h-4 w-4" /> Scope &amp; Verify
+          </Button>
+        )}
       </DialogTrigger>
       <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-xl">
         <DialogHeader>
