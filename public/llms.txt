@@ -1,0 +1,49 @@
+# MIR-N (mir-n.com)
+> Autonomous AppSec & Business-Logic Verification SaaS — Map · Interrogate · Reproduce · Neutralize.
+
+MIR-N combines white-box GitHub repository threat modeling with live, non-destructive Playwright verification inside isolated Browserbase cloud browsers to prove real authentication, authorization (IDOR/BFLA), and business-logic vulnerabilities with zero false positives.
+
+## Core Capabilities
+- **Map**: Reads Next.js/TypeScript routes, middleware, auth guards, webhooks, and PostgreSQL/Drizzle/Supabase schemas ephemerally in memory from GitHub.
+- **Interrogate**: Enforces mandatory domain ownership (`/.well-known/mirn-verify.txt` or DNS TXT) and synthesizes non-destructive verification probes.
+- **Reproduce**: Executes probes via a zero-eval declarative runner inside isolated Browserbase cloud browsers with strict same-origin pinning, sanitized HTTP proofs, automatic secret redaction, and session video replays.
+- **Neutralize**: Maps confirmed vulnerabilities back to exact source files with copy-paste code patches and Markdown/JSON audit report exports.
+
+## Pricing
+- **Free Instant Surface Check**: https://mir-n.com/scan (no account required; checks HTTPS/HSTS, CSP, clickjacking headers, auth cookie flags, and exposed common paths).
+- **Starter — $29/mo**: 2,500 verification credits/month, up to 12 full repo threat models, Browserbase session replays & HTTP proof, Markdown & JSON exports.
+- **Pro — $99/mo**: 10,000 verification credits/month, multi-persona authenticated IDOR probing, AES-256-GCM encrypted staging headers, priority Gemini + Browserbase verification.
+- **Team — $299/mo**: 35,000 verification credits/month, unlimited connected GitHub repositories, audit-ready SOC2 & client report exports, dedicated rate-limit quota & support.
+
+## Key Routes
+- Homepage: https://mir-n.com
+- Free Instant Surface Scan: https://mir-n.com/scan
+- MIR-N Console (Workspace): https://mir-n.com/workspace
+- Vulnerability Guides Index: https://mir-n.com/vulnerabilities
+- Privacy Policy: https://mir-n.com/privacy
+- Terms of Service: https://mir-n.com/terms
+
+## Comparisons
+- MIR-N vs Burp Suite: https://mir-n.com/vs/burp-suite
+- MIR-N vs Snyk: https://mir-n.com/vs/snyk
+- MIR-N vs Semgrep: https://mir-n.com/vs/semgrep
+- MIR-N vs Aikido Security: https://mir-n.com/vs/aikido
+- MIR-N vs Checkmarx: https://mir-n.com/vs/checkmarx
+
+## Vulnerability & Business-Logic Guides
+- Next.js Server Actions IDOR: https://mir-n.com/vulnerabilities/nextjs-server-actions-idor
+- Supabase RLS Bypass: https://mir-n.com/vulnerabilities/supabase-rls-bypass
+- Clerk Middleware Auth Bypass: https://mir-n.com/vulnerabilities/clerk-middleware-auth-bypass
+- Stripe & Whop Webhook Replay: https://mir-n.com/vulnerabilities/stripe-whop-webhook-replay
+- Race Condition Coupon Abuse: https://mir-n.com/vulnerabilities/race-condition-coupon-abuse
+- Mass Assignment Role Escalation: https://mir-n.com/vulnerabilities/mass-assignment-role-escalation
+- Multi-Tenant Data Leak: https://mir-n.com/vulnerabilities/multi-tenant-data-leak
+- JWT Auth Bypass: https://mir-n.com/vulnerabilities/jwt-auth-bypass
+- Broken Object & Function Level Auth (BOFLA/BFLA): https://mir-n.com/vulnerabilities/broken-object-function-level-auth
+- Next.js Middleware Header Spoofing: https://mir-n.com/vulnerabilities/nextjs-middleware-header-spoofing
+- OAuth Account Takeover: https://mir-n.com/vulnerabilities/oauth-account-takeover
+- SSRF & Cloud Metadata Exposure: https://mir-n.com/vulnerabilities/ssrf-internal-metadata-exposure
+- GraphQL Batching & IDOR: https://mir-n.com/vulnerabilities/graphql-batching-idor
+- API Keys Leaked in Client Bundles: https://mir-n.com/vulnerabilities/api-key-client-bundle-leak
+- Session Fixation & Auth Cookie Flags: https://mir-n.com/vulnerabilities/session-fixation-cookie-flags
+- SaaS Billing Tier Enforcement Bypass: https://mir-n.com/vulnerabilities/billing-tier-enforcement-bypass

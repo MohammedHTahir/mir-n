@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { MarketingFooter } from "@/components/custom/MarketingFooter";
+import { LANDING_FAQS, SITE_URL } from "@/lib/seo-data";
 import {
   AlertTriangle,
   ArrowRight,
@@ -112,19 +114,84 @@ export default function MirNLandingPage() {
   const activeFinding =
     HERO_FINDINGS.find((f) => f.id === selectedId) || HERO_FINDINGS[0];
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        name: "MIR-N",
+        applicationCategory: "SecurityApplication",
+        operatingSystem: "Web",
+        url: SITE_URL,
+        description:
+          "Autonomous AppSec & Business-Logic Verification SaaS combining white-box GitHub threat modeling with real Browserbase Playwright exploit verification and zero false positives.",
+        offers: [
+          {
+            "@type": "Offer",
+            name: "Starter",
+            price: "29",
+            priceCurrency: "USD",
+            url: `${SITE_URL}/workspace`,
+          },
+          {
+            "@type": "Offer",
+            name: "Pro",
+            price: "99",
+            priceCurrency: "USD",
+            url: `${SITE_URL}/workspace`,
+          },
+          {
+            "@type": "Offer",
+            name: "Team",
+            price: "299",
+            priceCurrency: "USD",
+            url: `${SITE_URL}/workspace`,
+          },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: LANDING_FAQS.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: faq.answer,
+          },
+        })),
+      },
+    ],
+  };
+
   return (
-    <div className="mirn-canvas min-h-screen text-[#121324] selection:bg-[#6d4aff]/20 selection:text-[#4c2ec7]">
+    <div className="mirn-canvas min-h-screen overflow-x-clip text-[#121324] selection:bg-[#6d4aff]/20 selection:text-[#4c2ec7]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* Floating Frosted Navigation */}
       <header className="sticky top-0 z-50 border-b border-white/70 bg-white/65 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-          <Link href="/" className="flex items-center">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-6">
+          <Link href="/" className="flex shrink-0 items-center">
             <img src="/logo.svg" alt="MIR-N" className="h-9 w-auto" />
           </Link>
 
-          <nav className="hidden items-center gap-8 text-sm font-medium text-[#575b75] md:flex">
-            <a href="#preview" className="transition-colors hover:text-[#6d4aff]">
-              Live Demo
-            </a>
+          <nav className="hidden items-center gap-7 text-sm font-medium text-[#575b75] md:flex">
+            <Link href="/scan" className="transition-colors hover:text-[#6d4aff]">
+              Free Scan
+            </Link>
+            <Link
+              href="/vulnerabilities"
+              className="transition-colors hover:text-[#6d4aff]"
+            >
+              Vulnerabilities
+            </Link>
+            <Link
+              href="/vs/snyk"
+              className="transition-colors hover:text-[#6d4aff]"
+            >
+              Comparisons
+            </Link>
             <a href="#capabilities" className="transition-colors hover:text-[#6d4aff]">
               Capabilities
             </a>
@@ -516,6 +583,31 @@ export default function MirNLandingPage() {
           </div>
         </section>
 
+        {/* FAQ Section */}
+        <section id="faq" className="mx-auto max-w-4xl px-6 pb-24">
+          <div className="text-center">
+            <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[#6d4aff]">
+              Frequently Asked Questions
+            </span>
+            <h2 className="mt-2.5 text-3xl font-extrabold tracking-tight text-[#111322] sm:text-4xl">
+              Built for zero-noise AppSec verification
+            </h2>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
+            {LANDING_FAQS.map((faq) => (
+              <div key={faq.question} className="mirn-glass-card rounded-3xl p-6">
+                <h3 className="text-sm font-bold text-[#14162b]">
+                  {faq.question}
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-[#5c607a] sm:text-sm">
+                  {faq.answer}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
         {/* Bottom Luminous CTA */}
         <section className="mx-auto max-w-5xl px-6 pb-24">
           <div className="relative overflow-hidden rounded-[32px] bg-gradient-to-br from-[#6d4aff] via-[#7c5cff] to-[#5633e6] p-10 text-center text-white shadow-[0_28px_70px_-20px_rgba(109,74,255,0.55)] md:p-14">
@@ -548,30 +640,7 @@ export default function MirNLandingPage() {
         </section>
       </main>
 
-      {/* Footer */}
-      <footer className="border-t border-white/70 bg-white/50 py-10 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 text-xs text-[#686b82]">
-          <div className="flex items-center gap-2.5">
-            <img src="/logo.svg" alt="MIR-N" className="h-7 w-auto" />
-            <span>· mir-n.com</span>
-          </div>
-          <span>© {new Date().getFullYear()} MIR-N — Map · Interrogate · Reproduce · Neutralize.</span>
-          <div className="flex gap-6">
-            <Link href="/workspace" className="hover:text-[#6d4aff]">
-              Console
-            </Link>
-            <a href="#capabilities" className="hover:text-[#6d4aff]">
-              Capabilities
-            </a>
-            <Link href="/terms" className="hover:text-[#6d4aff]">
-              Terms
-            </Link>
-            <Link href="/privacy" className="hover:text-[#6d4aff]">
-              Privacy
-            </Link>
-          </div>
-        </div>
-      </footer>
+      <MarketingFooter />
     </div>
   );
 }
